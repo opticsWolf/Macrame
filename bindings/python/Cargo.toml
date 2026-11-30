@@ -12,7 +12,7 @@ name = "macrame-py"
 # So the gate is real and lives in the Python suite, which means `cargo test`
 # alone will not tell you this has drifted. It had, from 0.12.6 to 0.12.9 --
 # found by reading the comment and going to look (0.12.10, W4.4).
-version = "0.22.0"
+version = "0.22.1"
 edition = "2021"
 # Not the root's floor restated. pyo3 0.29 declares 1.83, which is *under*
 # `macrame-db`'s 1.88, so the binding adds no MSRV pressure — the floor is
@@ -66,11 +66,14 @@ macrame-db = { path = "../..", features = ["metrics"] }
 # `libsql::Value` for the same reason — a row has to cross the boundary as
 # something.
 #
-# Pinned to the same version macrame-db uses. Two different libsql versions in
-# one binary would be two different `Error` types, and the `#[from]` conversion
-# would stop compiling — loudly, which is the good case, but worth not
-# discovering by accident.
-libsql = "0.10.0"
+# Pinned to the same version *and feature set* macrame-db uses. Two different
+# libsql versions in one binary would be two different `Error` types, and the
+# `#[from]` conversion would stop compiling — loudly, which is the good case,
+# but worth not discovering by accident. The feature set is written out in full
+# rather than left implicit for the mirror reason: a bare `libsql = "0.10.0"`
+# here would turn the defaults back on for the whole graph, since features
+# unify, and the wheel would carry hyper, rustls and tonic again (0.22.1).
+libsql = { version = "0.10.0", default-features = false, features = ["core"] }
 
 # `abi3-py310`: one wheel per platform instead of one per Python minor version
 # (D-094). libsql-ffi rebuilds the SQLite amalgamation from source for every

@@ -1,6 +1,6 @@
 # Macrame — Architecture Quick Reference
 
-**v0.22.0 · A Bitemporal Graph Ledger on libSQL**
+**v0.22.1 · A Bitemporal Graph Ledger on libSQL**
 
 ---
 
@@ -967,4 +967,4 @@ A synchronous Python binding built on pyo3 0.29 and maturin, delivered as a whee
 
 ---
 
-*Last updated: 2026-11-09 · v0.22.0 · Synced against architecture (s4–s14, appendices A–C) · Pinned by `tests/doc_sync_tests.rs` and `tests/perf_claim_tests.rs`*
+*Last updated: 2026-11-09 · v0.22.1 · Synced against architecture (s4–s14, appendices A–C) · Pinned by `tests/doc_sync_tests.rs` and `tests/perf_claim_tests.rs`*
