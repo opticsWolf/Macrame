@@ -531,7 +531,7 @@ The scan is the 0 → 10 difference, ~2 ms and ~11 ms — about a fifth of the s
 
 | Crate | License | Role |
 |---|---|---|
-| libsql | MIT | Engine binding; WAL, F32\_BLOB, DiskANN, JSON1, window functions |
+| libsql | MIT | Engine binding; WAL, F32\_BLOB, DiskANN, JSON1, window functions. `core` only — no network client, replication or TLS in the tree (0.22.1, [D-317](s13-decision-register.md#d-317)) |
 | tokio | MIT | Async runtime; actor task, channels |
 | serde / serde_json | MIT / Apache-2.0 | Payload serialization |
 | bincode | MIT | Snapshot serialization |

@@ -919,6 +919,7 @@ The surface itself *is* pinned: `tests/doc_sync_tests.rs` fails the build when t
 | **The state fold learned the valid axis** | D-292 | `VALID_FOLD` partitions on `valid_from` too, so each valid start keeps its own belief; `HOT_FOLD` is byte-identical, so the non-bitemporal path costs what it did |
 | **Overlap provenance is a three-state enum, not a bool** | D-295 | A refused *read* has no asserter, so a bool made it print write vocabulary about two stored rows; `Overlap` keeps its bool because it had already shipped |
 | **Two CI jobs pin the toolchain; the rest track a channel** | D-296 | A job whose answer is *produced by* the toolchain (a sanitizer build, a surface rendered through rustc) must name it, or it changes its answer with no commit behind the change |
+| **libSQL with `core` alone, no network features** | D-317 | Every open is `Builder::new_local`; the defaults put hyper, rustls, h2 and tonic, and eight advisories, into every consumer for code never reached. Both manifests state the set, because features unify |
 | **Deferred: `Subgraph` interning (D-087)** | D-087 | Deferred to 0.7.0 — cost/benefit assessed post-baseline, `hydrate`'s N+1 buries it |
 
 ---
